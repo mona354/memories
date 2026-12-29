@@ -15,7 +15,7 @@ const milestones = [
   {
     date: "17 December 2026",
     title: "One of the happiest days of my life",
-    note: "وذكريات كتير لسه جاية."
+    note: "يوم الملاهي كنت بجد مبسوطه اوي اوي واكتر يوم كانت ضحكتي من قلبي"
   }
 ];
 
