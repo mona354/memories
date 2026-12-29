@@ -111,20 +111,34 @@ milestones.forEach(item => {
   timeline.appendChild(article);
 });
 
-document.getElementById("photoPicker").addEventListener("change", event => {
-  const grid = document.getElementById("photoGrid");
-  [...event.target.files].forEach((file, index) => {
-    const url = URL.createObjectURL(file);
-    const figure = document.createElement("figure");
-    figure.className = "memory-card";
-    const img = document.createElement("img");
-    img.src = url; img.alt = "ذكرى من صوركم";
-    const caption = document.createElement("figcaption");
-    caption.textContent = `ذكرى ${index + 1} ❤️`;
-    figure.append(img, caption); grid.append(figure);
-  });
+updateCounter();
+setInterval(updateCounter, 1000);
+
+// Render timeline
+const timeline = document.getElementById("timeline");
+
+timeline.innerHTML = "";
+
+milestones.forEach(item => {
+  const article = document.createElement("article");
+
+  article.innerHTML = `
+    <span class="timeline-dot">♥</span>
+    <div>
+      ${item.date ? `<small>${item.date}</small>` : ""}
+      <h3>${item.title}</h3>
+      <p>${item.note}</p>
+    </div>
+  `;
+
+  timeline.appendChild(article);
 });
+
+// Back to top
 document.getElementById("backTop").addEventListener("click", () => {
-  document.getElementById("home").scrollIntoView({behavior:"smooth"});
+  document.getElementById("home").scrollIntoView({
+    behavior: "smooth"
+  });
+
   openButton.classList.remove("open");
 });
