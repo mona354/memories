@@ -20,27 +20,27 @@ const milestones = [
   }
 ];
 
-
 const openButton = document.getElementById("openEnvelope");
 
 openButton.addEventListener("click", () => {
+
   openButton.classList.add("open");
 
-  setTimeout(() => {
-    document.getElementById("letter").classList.remove("hidden");
-    document.getElementById("letter").scrollIntoView({
-      behavior: "smooth"
-    });
-  }, 450);
-
-  ["memories", "countdown", "dates", "footer"].forEach(id => {
+  // Show all sections
+  ["letter", "memories", "countdown", "dates", "footer"].forEach(id => {
     document.getElementById(id).classList.remove("hidden");
   });
+
+  // Scroll to the letter
+  setTimeout(() => {
+    document.getElementById("letter").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }, 700);
+
 });
 
-document.querySelectorAll("[data-scroll]").forEach(button => {
-  button.addEventListener("click", () => document.getElementById(button.dataset.scroll).scrollIntoView({behavior:"smooth"}));
-});
 
 function updateCounter() {
   const start = new Date(START_DATE + "T00:00:00");
