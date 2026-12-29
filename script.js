@@ -22,27 +22,35 @@ const milestones = [
   }
 ];
 
-// Open envelope
+
 const openButton = document.getElementById("openEnvelope");
 
-openButton.addEventListener("click", () => {
+openButton.addEventListener("click", function () {
 
-  openButton.classList.add("open");
+  // Open envelope animation
+  this.classList.add("open");
 
-  // Show all sections
-  ["letter", "memories", "countdown", "dates", "footer"].forEach(id => {
-    document.getElementById(id).classList.remove("hidden");
-  });
+  // Wait for animation then show letter
+  setTimeout(function () {
 
-  // Scroll to letter
-  setTimeout(() => {
-    document.getElementById("letter").scrollIntoView({
+    const letter = document.getElementById("letter");
+
+    letter.classList.remove("hidden");
+
+    letter.scrollIntoView({
       behavior: "smooth",
       block: "start"
     });
-  }, 700);
+
+  }, 450);
+
+  // Show other sections
+  ["memories", "countdown", "dates", "footer"].forEach(function(id) {
+    document.getElementById(id).classList.remove("hidden");
+  });
 
 });
+
 
 // Scroll buttons
 document.querySelectorAll("[data-scroll]").forEach(button => {
