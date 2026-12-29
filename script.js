@@ -1,8 +1,9 @@
+
 // Our memories ❤️
+
 const START_DATE = "2026-09-26";
-console.log("JavaScript is working ❤️");
 
-
+// Our memories timeline
 const milestones = [
   {
     date: "26 September 2026",
@@ -21,6 +22,7 @@ const milestones = [
   }
 ];
 
+// Open envelope
 const openButton = document.getElementById("openEnvelope");
 
 openButton.addEventListener("click", () => {
@@ -32,7 +34,7 @@ openButton.addEventListener("click", () => {
     document.getElementById(id).classList.remove("hidden");
   });
 
-  // Scroll to the letter
+  // Scroll to letter
   setTimeout(() => {
     document.getElementById("letter").scrollIntoView({
       behavior: "smooth",
@@ -42,8 +44,18 @@ openButton.addEventListener("click", () => {
 
 });
 
+// Scroll buttons
+document.querySelectorAll("[data-scroll]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById(button.dataset.scroll).scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+});
 
+// Countdown
 function updateCounter() {
+
   const start = new Date(START_DATE + "T00:00:00");
   const diff = Math.max(0, Date.now() - start.getTime());
 
@@ -74,53 +86,13 @@ function updateCounter() {
 updateCounter();
 setInterval(updateCounter, 1000);
 
-const timeline = document.getElementById("timeline");
-
-
-const timeline = document.getElementById("timeline");
-
-timeline.innerHTML = "";
-
-milestones.forEach(item => {
-  const article = document.createElement("article");
-
-  article.innerHTML = `
-    <span class="timeline-dot">♥</span>
-    <div>
-      ${item.date ? `<small>${item.date}</small>` : ""}
-      <h3>${item.title}</h3>
-      <p>${item.note}</p>
-    </div>
-  `;
-
-  timeline.appendChild(article);
-});
-
-
-milestones.forEach(item => {
-  const article = document.createElement("article");
-
-  article.innerHTML = `
-    <span class="timeline-dot">♥</span>
-    <div>
-      <small>${item.date}</small>
-      <h3>${item.title}</h3>
-      <p>${item.note}</p>
-    </div>
-  `;
-
-  timeline.appendChild(article);
-});
-
-updateCounter();
-setInterval(updateCounter, 1000);
-
 // Render timeline
 const timeline = document.getElementById("timeline");
 
 timeline.innerHTML = "";
 
 milestones.forEach(item => {
+
   const article = document.createElement("article");
 
   article.innerHTML = `
@@ -133,13 +105,16 @@ milestones.forEach(item => {
   `;
 
   timeline.appendChild(article);
+
 });
 
 // Back to top
 document.getElementById("backTop").addEventListener("click", () => {
+
   document.getElementById("home").scrollIntoView({
     behavior: "smooth"
   });
 
   openButton.classList.remove("open");
+
 });
