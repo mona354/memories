@@ -75,7 +75,26 @@ setInterval(updateCounter, 1000);
 
 const timeline = document.getElementById("timeline");
 
+
+const timeline = document.getElementById("timeline");
+
 timeline.innerHTML = "";
+
+milestones.forEach(item => {
+  const article = document.createElement("article");
+
+  article.innerHTML = `
+    <span class="timeline-dot">♥</span>
+    <div>
+      ${item.date ? `<small>${item.date}</small>` : ""}
+      <h3>${item.title}</h3>
+      <p>${item.note}</p>
+    </div>
+  `;
+
+  timeline.appendChild(article);
+});
+
 
 milestones.forEach(item => {
   const article = document.createElement("article");
