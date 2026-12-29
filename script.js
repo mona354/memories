@@ -4,18 +4,18 @@ const START_DATE = "2026-09-26";
 const milestones = [
   {
     date: "26 September 2026",
-    title: "أول مرة اتكلمنا",
-    note: "ومن هنا بدأت حكايتنا."
+    title: "first time we talk",
+    note: "And that’s where our story began.❤️"
   },
   {
     date: "9 November 2026",
-    title: "أول خروجة لينا سوا",
-    note: "يوم من الأيام اللي بحب أفتكرها."
+    title: "Our first date, just the two of us.",
+    note: " كان اول يوم نخرج فيه سوا لوحنا وجيت اخدتني من الامتحان وقعدنا نشرب عصير ونتكلم وعملتلي فطار يومها"
   },
   {
     date: "17 December 2026",
     title: "One of the happiest days of my life",
-    note: "يوم الملاهي كنت بجد مبسوطه اوي اوي واكتر يوم كانت ضحكتي من قلبي"
+    note: " يوم الملاهي كنت بجد مبسوطه اوي اوي واكتر يوم كانت ضحكتي من قلبي"
   }
 ];
 
