@@ -1,5 +1,6 @@
 // Our memories ❤️
 const START_DATE = "2026-09-26";
+console.log("JavaScript is working ❤️");
 
 
 const milestones = [
